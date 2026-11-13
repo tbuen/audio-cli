@@ -46,7 +46,7 @@ enum Command {
 
 impl Controller {
     pub(crate) fn new() -> Self {
-        let backend = Backend::new();
+        let backend = Backend::new(None);
         let receiver = backend.receiver().unwrap();
         let shared = Arc::new((Mutex::new(SharedData::default()), Condvar::new()));
         let shared_thread = shared.clone();
@@ -264,7 +264,7 @@ impl Controller {
     pub(crate) fn set_volume(&self, value: i32) -> Result<()> {
         let (mutex, cvar) = &*self.shared;
         let data = mutex.lock().unwrap();
-        self.backend.set_volume(value);
+        self.backend.set_volume(0, value);
         let (mut data, result) = cvar.wait_timeout(data, Duration::from_secs(3)).unwrap();
         if result.timed_out() {
             Err(Error::Timeout)
@@ -323,7 +323,12 @@ impl Controller {
                         data.network_list = Some(res);
                         cvar.notify_one();
                     }
-                    Event::WiFiSetNetwork | Event::WiFiDeleteNetwork | Event::SetVolume => {
+                    Event::WiFiSetNetwork
+                    | Event::WiFiDeleteNetwork
+                    | Event::PlayTrack
+                    | Event::Stop
+                    | Event::Pause
+                    | Event::SetVolume => {
                         cvar.notify_one();
                     }
                     Event::FileSync(res) => {
@@ -360,6 +365,7 @@ impl Controller {
                         data.error = Some(e.into());
                         cvar.notify_one();
                     }
+                    Event::AudioState(_) => {}
                 }
             }
         }
