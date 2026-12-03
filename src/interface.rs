@@ -302,10 +302,10 @@ fn fv_ls(ctrl: Option<&Controller>, _: Args) {
         }
         FileViewContent::Files { cover, tracks } => {
             if let Some(c) = cover {
-                println!("#{}#", c.name);
+                println!("#{c}#");
             }
             for t in tracks {
-                println!("{}", t.name);
+                println!("{t}");
             }
         }
     }
@@ -351,7 +351,7 @@ fn tv_ls(ctrl: Option<&Controller>, _: Args) {
         backend::TagViewContent::Tracks(tracks) => {
             println!("Titles:");
             for t in tracks {
-                println!("   {}", t.name);
+                println!("   {t}");
             }
         }
     }
