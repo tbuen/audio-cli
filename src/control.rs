@@ -287,7 +287,9 @@ impl Controller {
 
             if let Ok(event) = receiver.recv_timeout(Duration::from_millis(10)) {
                 match event {
-                    Event::Connected => info!("Connected"),
+                    Event::Connected => {
+                        info!("Connected");
+                    }
                     Event::Disconnected => {
                         info!("Disconnected");
                         let mut data = mutex.lock().unwrap();
@@ -321,14 +323,6 @@ impl Controller {
                     Event::WiFiNetworkList(res) => {
                         let mut data = mutex.lock().unwrap();
                         data.network_list = Some(res);
-                        cvar.notify_one();
-                    }
-                    Event::WiFiSetNetwork
-                    | Event::WiFiDeleteNetwork
-                    | Event::PlayTrack
-                    | Event::Stop
-                    | Event::Pause
-                    | Event::SetVolume => {
                         cvar.notify_one();
                     }
                     Event::FileSync(res) => {
@@ -366,6 +360,9 @@ impl Controller {
                         cvar.notify_one();
                     }
                     Event::AudioState(_) => {}
+                    Event::Ok => {
+                        cvar.notify_one();
+                    }
                 }
             }
         }

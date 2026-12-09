@@ -295,17 +295,17 @@ fn fv_ls(ctrl: Option<&Controller>, _: Args) {
     let ctrl = ctrl.unwrap();
     let content = ctrl.fileview_content();
     match content {
-        FileViewContent::Folders(folders) => {
-            for f in folders {
-                println!("<{f}>");
+        FileViewContent::Folders { list, .. } => {
+            for e in list {
+                println!("<{e}>");
             }
         }
-        FileViewContent::Files { cover, tracks } => {
+        FileViewContent::Files { cover, list, .. } => {
             if let Some(c) = cover {
                 println!("#{c}#");
             }
-            for t in tracks {
-                println!("{t}");
+            for e in list {
+                println!("{e}");
             }
         }
     }
@@ -330,28 +330,28 @@ fn tv_ls(ctrl: Option<&Controller>, _: Args) {
     let ctrl = ctrl.unwrap();
     let content = ctrl.tagview_content();
     match content {
-        backend::TagViewContent::Genres(genres) => {
+        backend::TagViewContent::Genres { list, .. } => {
             println!("Genres:");
-            for g in genres {
-                println!("   {g}");
+            for e in list {
+                println!("   {e}");
             }
         }
-        backend::TagViewContent::Artists(artists) => {
+        backend::TagViewContent::Artists { list, .. } => {
             println!("Artists:");
-            for a in artists {
-                println!("   {a}");
+            for e in list {
+                println!("   {e}");
             }
         }
-        backend::TagViewContent::Albums(albums) => {
+        backend::TagViewContent::Albums { list, .. } => {
             println!("Albums:");
-            for a in albums {
-                println!("   {a}");
+            for e in list {
+                println!("   {e}");
             }
         }
-        backend::TagViewContent::Tracks(tracks) => {
+        backend::TagViewContent::Tracks { list, .. } => {
             println!("Titles:");
-            for t in tracks {
-                println!("   {t}");
+            for e in list {
+                println!("   {e}");
             }
         }
     }
